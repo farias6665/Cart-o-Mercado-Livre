@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Cartão</title>
+
+        <!-- Utmify utms capture -->
+        <script
+        src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+        data-utmify-prevent-subids
+        async
+        defer
+      ></script>
+      
+      <!-- Utmify pixel -->
+    <script>
+  window.pixelId = "69a71b6e1768bff30f705ff0";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+      <!-- Utmify end -->
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Sora', sans-serif;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #e6b800;
+            background-color: #FFE600;
+        }
+        .header img {
+            width: 125px;
+            padding: 10px;
+        }
+        .logo {
+            margin-left: 20px;
+        }
+        .content {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #666;
+        }
+        .info-box {
+            background-color: #f3f3f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #333;
+        }
+        .warning-box {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #333;
+        }
+        .button {
+            background-color: #FFE600;
+            color: black;
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            font-family: 'Sora', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 230, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 230, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 230, 0, 0);
+            }
+        }
+        .quiz-container {
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #ebebeb;
+            margin-top: 10px;
+        }
+        
+        /* Estilo para a seta de rolagem */
+        .scroll-arrow {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: #FFE600;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.png" alt="Logo Mercado Livre" class="logo">
+    </div>
+
+    <div class="content">
+        <h1 style="font-size: 18px;">Parabéns, o seu cartão está em produção, hora de ativar sua conta!</h1>
+        
+        <p class="subtitle">
+            Para ativar sua conta e usar seu cartão virtual, é necessário um depósito mínimo de <strong>R$ 20</strong>.
+        </p>
+
+        <p class="subtitle" style="color: #00c42a; font-size: 14px;">
+            Este valor não é para nós, ele ficará na sua conta e você poderá usá-lo como quiser, assim que tiver acesso ao aplicativo. <strong>Sem esse depósito, não conseguiremos enviar o cartão!</strong>
+        </p>
+
+        <button id="btnAtivar" class="button">Ativar minha conta agora</button>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <div style="background-color: #f8f8f8; padding: 8px; border-radius: 8px; margin-bottom: 15px; border: 1px dashed #ccc;">
+                <p style="font-size: 14px; color: #666; margin: 0;">
+                    <i class="fas fa-info-circle" style="color: #666; margin-right: 5px;"></i>
+                    Exemplo do aplicativo Mercado Livre
+                </p>
+            </div>
+            <img src="app.webp" alt="Aplicativo Mercado Livre" style="max-width: 100%; border-radius: 10px;">
+        </div>
+
+        <div class="info-box" style="border: 1px solid #bfbfbf;">
+            <strong style="padding-top: 20px; font-size: 20px;">Conta Digital</strong><br>
+            <div style="font-size: 16px; text-align: left; margin-top: 20px;">
+                <i class="fas fa-check-circle" style="color: #00c42a; margin-right: 5px;"></i> Pix 24 horas<br>
+                <i class="fas fa-check-circle" style="color: #00c42a; margin-right: 5px;"></i> Pagamento de boletos<br>
+                <i class="fas fa-check-circle" style="color: #00c42a; margin-right: 5px;"></i> Cartão Virtual<br>
+                <i class="fas fa-check-circle" style="color: #00c42a; margin-right: 5px;"></i> Saques em caixas eletrônicos<br>
+                <i class="fas fa-check-circle" style="color: #00c42a; margin-right: 5px;"></i> Atendimento online 24/7
+            </div>
+            <p style="font-size: 16px; font-weight: bold; text-align: center; margin-top: 20px">Ative sua conta depositando</p>
+            <img src="image.png" alt="Imagem de depósito" style="width: 50px; height: 50px; margin-top: 20px;">
+            <p class="subtitle" style="color: #00c42a; font-size: 25px; font-weight: bold; margin-top: 10px; margin-bottom: 0px;">
+                R$ 20,00
+            </p>
+        </div>
+
+        <button id="btnAtivar2" class="button">Ativar minha conta agora</button>
+        <script>
+            function ativarConta() {
+                try {
+                    const dadosUsuario = JSON.parse(localStorage.getItem('dadosUsuario')) || {};
+                    const email = localStorage.getItem('email') || '';
+                    const telephone = localStorage.getItem('telephone') || '';
+                    
+                    const baseUrl = 'https://pay.comprasegurapayy.com/checkout/2882762a-fbd9-4bca-bc10-d25060865dae';
+                    const url = new URL(baseUrl);
+                    
+                    // Adicionar parâmetros do usuário
+                    url.searchParams.append('name', dadosUsuario.NOME || '');
+                    url.searchParams.append('document', dadosUsuario.CPF || '');
+                    
+                    // Usar a função buildUrlWithParams para manter os parâmetros da URL atual
+                    window.location.href = buildUrlWithParams(url.toString());
+                } catch(err) {
+                    console.error('Erro ao redirecionar:', err);
+                    alert('Ocorreu um erro. Por favor, tente novamente.');
+                }
+            }
+            
+            document.getElementById('btnAtivar').addEventListener('click', ativarConta);
+            document.getElementById('btnAtivar2').addEventListener('click', ativarConta);
+        </script>
+    </div>
+    </div>
+
+    <!-- Seta para rolagem -->
+    <div class="scroll-arrow" id="scrollArrow">
+        <i class="fas fa-chevron-down" style="color: #000; font-size: 16px;"></i>
+    </div>
+
+    <div style="padding: 20px; text-align: center; margin-top: 30px; margin-bottom: 30px; border-top: 1px solid #cacaca;">
+        <p style="font-family: 'Sora', sans-serif; color: #666; font-size: 14px; margin-bottom: 15px;">
+            Mercado Livre S.A. | CNPJ: 79.379.491.0008-50 | Rod. Antônio Heil, 250 - Centro II, Brusque - SC, 88353-100
+        </p>
+        <p style="font-family: 'Sora', sans-serif; color: #666; font-size: 14px; margin-bottom: 15px;">
+            © 2025 - Todos os direitos reservados
+        </p>
+    </div>
+
+    <script>
+        function getUrlParams() {
+            const params = {};
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            
+            for (const [key, value] of urlParams) {
+                params[key] = value;
+            }
+            return params;
+        }
+
+        function buildUrlWithParams(baseUrl) {
+            const params = getUrlParams();
+            const url = new URL(baseUrl, window.location.href);
+            Object.keys(params).forEach(key => {
+                url.searchParams.append(key, params[key]);
+            });
+            
+            return url.toString();
+        }
+        
+        // Função para rolar a página quando clicar na seta
+        document.getElementById('scrollArrow').addEventListener('click', function() {
+            window.scrollBy({
+                top: window.innerHeight / 2,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Esconder a seta quando conseguir enxergar o segundo botão
+        window.addEventListener('scroll', function() {
+            const scrollArrow = document.getElementById('scrollArrow');
+            const btnAtivar2 = document.getElementById('btnAtivar2');
+            
+            if (btnAtivar2) {
+                const btnPosition = btnAtivar2.getBoundingClientRect();
+                
+                // Verifica se o botão está visível na tela
+                if (btnPosition.top < window.innerHeight && btnPosition.bottom >= 0) {
+                    scrollArrow.style.display = 'none';
+                } else {
+                    scrollArrow.style.display = 'flex';
+                }
+            } else {
+                // Fallback para o comportamento anterior caso o botão não seja encontrado
+                if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
+                    scrollArrow.style.display = 'none';
+                } else {
+                    scrollArrow.style.display = 'flex';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

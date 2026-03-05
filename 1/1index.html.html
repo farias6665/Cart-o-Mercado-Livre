@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-v="a5ww7e">
+<head>
+	
+	<meta charset="UTF-8"><!-- Generated 2026-01-07 -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Análise em Andamento</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+	<style>
+		:root {
+			--primary: #3483FA;
+			--primary-bright: #4A96FF;
+			--primary-light: #E8F1FD;
+			--primary-dark: #2968C8;
+			--green-success: #22C55E;
+			--gray-dark: #333333;
+			--gray-medium: #666666;
+			--gray-light: #F8F9FA;
+			--white: #FFFFFF;
+			--black: #000000;
+			--bg-soft: #F5F5F5;
+			--border: #E8F1FD;
+			--shadow-primary: #3483FA20;
+			--focus-ring: #3483FA59;
+			--yellow: #FFE600;
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		html, body { height: 100%; }
+		body {
+			font-family: 'Poppins', sans-serif;
+			color: var(--gray-dark);
+			background: #F5F5F5;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			overflow: hidden;
+			padding: 20px;
+		}
+		.container {
+			width: min(560px, 92vw);
+			background: var(--white);
+			border: 1px solid #E6E6E6;
+			border-radius: 8px;
+			padding: 28px 22px;
+			box-shadow: 0 1px 2px rgba(0,0,0,.08);
+			opacity: 0;
+			transform: translateY(18px);
+			animation: fadeIn 900ms cubic-bezier(.2,.7,.2,1) forwards;
+		}
+		.container.exiting { transform: translateY(-40px); opacity: 0; transition: transform .6s ease, opacity .6s ease; }
+		h1 { font-size: 2.1rem; margin: 0 0 6px; color: var(--black); letter-spacing: .2px; font-weight: 700; }
+		.accent { width: 60px; height: 4px; background: linear-gradient(90deg, var(--yellow), #FFD700); border-radius: 2px; margin: 20px auto; }
+		.subtitle { margin: 0 0 26px; font-size: 1.06rem; color: var(--gray-medium); line-height: 1.55; }
+		.progress-container { width: 100%; background: #E8F1FD; border: 1px solid #D0E5FC; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+		.progress-bar { width: 0%; height: 28px; background: #3483FA; color: var(--white); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; transition: width 2.5s cubic-bezier(.25,1,.5,1); text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+		.status { color: var(--primary); font-size: 1rem; font-weight: 600; height: 25px; transition: opacity .4s ease, color .4s ease; }
+		.status.ready { color: var(--green-success); }
+		.btn { display: block; width: 100%; margin-top: 26px; padding: 16px 0; border: none; border-radius: 6px; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 1.08rem; color: var(--white); cursor: pointer; text-decoration: none; background: #3483FA; box-shadow: 0 1px 2px rgba(0,0,0,.08); visibility: hidden; opacity: 0; transform: scale(.96); transition: transform .2s ease, opacity .35s ease, background .2s ease, box-shadow .2s ease; outline: none; position: relative; overflow: hidden; }
+		.btn.visible { visibility: visible; opacity: 1; transform: scale(1); }
+		.btn:hover { background: #2968C8; box-shadow: 0 2px 4px rgba(0,0,0,.12); transform: translateY(-1px); }
+		.btn:active { transform: scale(.99); }
+		.btn:focus-visible { box-shadow: 0 0 0 4px rgba(52, 131, 250, 0.2); }
+		.btn:after {
+			content: '';
+			position: absolute;
+			top: -50%;
+			left: -50%;
+			width: 200%;
+			height: 200%;
+			background: linear-gradient(
+				to right,
+				rgba(255, 255, 255, 0) 0%,
+				rgba(255, 255, 255, 0.3) 50%,
+				rgba(255, 255, 255, 0) 100%
+			);
+			transform: rotate(30deg);
+			animation: shine 3s infinite;
+		}
+		@keyframes shine {
+			0% { left: -100%; opacity: 0; }
+			50% { left: 100%; opacity: 1; }
+			100% { left: 100%; opacity: 0; }
+		}
+		.overlay { position: fixed; inset: 0; background: rgba(245, 245, 245, 0.9); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+		.overlay.visible { opacity: 1; visibility: visible; }
+		.spinner { width: 64px; height: 64px; border: 5px solid #E8F1FD; border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+		@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+		@keyframes spin { to { transform: rotate(360deg); } }
+		@media (max-width: 480px) { h1 { font-size: 1.55rem; } .container { padding: 22px 16px; } .subtitle { font-size: .96rem; } .btn { padding: 13px 0; font-size: 1rem; } }
+	</style>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck
+        data-utmify-prevent-subids async defer></script>
+    <script>
+        window.pixelId = "698e8a3b733e743b28446193";
+        var a = document.createElement("script");
+        a.setAttribute("async", "");
+        a.setAttribute("defer", "");
+        a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+        document.head.appendChild(a);
+    </script>
+</head>
+<body>
+	<div id="container" class="container">
+		<h1>Aguarde um Momento</h1>
+		<div class="accent"></div>
+		<p class="subtitle">Estamos verificando suas informações.<br>Isso levará apenas alguns segundos.</p>
+		<div class="progress-container">
+			<div id="progressBar" class="progress-bar">0%</div>
+		</div>
+		<p id="status" class="status">Processando...</p>
+		<a id="btn" class="btn" href="index.html">Ver Resultado</a>
+	</div>
+	<div id="overlay" class="overlay"><div class="spinner"></div></div>
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			const progressBar = document.getElementById('progressBar');
+			const status = document.getElementById('status');
+			const btn = document.getElementById('btn');
+			const container = document.getElementById('container');
+			const overlay = document.getElementById('overlay');
+			const duration = 2500;
+			function getDestinationUrlWithParams() {
+				const baseUrl = btn.href;
+				const currentParams = window.location.search;
+				if (currentParams) {
+					const separator = baseUrl.includes('?') ? '&' : '?';
+					const cleanParams = currentParams.startsWith('?') ? currentParams.substring(1) : currentParams;
+					return baseUrl + separator + cleanParams;
+				}
+				return baseUrl;
+			}
+			setTimeout(() => { progressBar.style.width = '100%'; let percent = 0; const timer = setInterval(() => { if (percent < 100) { percent++; progressBar.textContent = percent + '%'; } else { clearInterval(timer); } }, duration / 100); }, 100);
+			setTimeout(() => { status.style.opacity = '0'; setTimeout(() => { status.textContent = 'Análise Pronta!'; status.classList.add('ready'); status.style.opacity = '1'; }, 380); btn.classList.add('visible'); }, duration);
+			btn.addEventListener('click', function(e) { e.preventDefault(); const finalUrl = getDestinationUrlWithParams(); container.classList.add('exiting'); overlay.classList.add('visible'); setTimeout(() => window.location.href = finalUrl, 1500); });
+		});
+	</script>
+</body>
+</html>
